@@ -1,0 +1,34 @@
+{
+  "loginTests": [
+    {
+      "title": "Valid login should succeed",
+      "tags": ["@smoke", "@regression"],
+      "username": "${VALID_USERNAME}",
+      "password": "${VALID_PASSWORD}",
+      "expected": {
+        "type": "success",
+        "contains": "You logged into a secure area!"
+      }
+    },
+    {
+      "title": "Invalid login should fail - wrong password",
+      "tags": ["@regression"],
+      "username": "${VALID_USERNAME}",
+      "password": "${INVALID_PASSWORD}",
+      "expected": {
+        "type": "error",
+        "contains": "Your password is invalid!"
+      }
+    },
+    {
+      "title": "Invalid login should fail - wrong Username",
+      "tags": ["@smoke", "@regression"],
+      "username": "xfkljgbjkfbgklnghl",
+      "password": "${INVALID_PASSWORD}",
+      "expected": {
+        "type": "error",
+        "contains": "Your username is invalid!"
+      }
+    }
+  ]
+}
